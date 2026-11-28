@@ -80,7 +80,7 @@ async def create_openai_embeddings(
         input=_input, model=model, timeout=timeout
     )
 
-    if len(embedding.data) == 1:
+    if isinstance(input_, str):
         return embedding.data[0].embedding
 
     return [data.embedding for data in embedding.data]
